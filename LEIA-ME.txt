@@ -1,0 +1,20 @@
+PLENITUDE LOUVOR v2 - PACOTE PRONTO PARA TESTE LOCAL (APK)
+==========================================================
+
+1. PASTA "web_php/"
+   - Coloque index.php e api.php dentro de htdocs/louvortom/ no seu MAMP.
+
+2. PASTA "android_apk_github/"
+   - Ja esta configurada com usesCleartextTraffic="true" e apontando para:
+     http://192.168.1.245/louvortom/
+   - Se o IP do seu PC no ipconfig ou a porta do MAMP forem diferentes, edite a linha appUrl em:
+     android_apk_github/app/src/main/java/com/plenitude/louvor/MainActivity.kt
+   - Suba o conteudo de "android_apk_github/" para a raiz do repositorio no GitHub.
+   - Va na aba Actions do GitHub, aguarde concluir e baixe o APK em Artifacts.
+   - Conecte o celular no mesmo Wi-Fi do PC (com o MAMP ligado) e instale o APK.
+
+NOTA SOBRE O MICROFONE:
+- Pelo IP local (http://), voce testa todo o visual, menu lateral, busca, cifras, favoritas e tema da igreja.
+- Para o microfone funcionar dentro do APK sem comprar dominio, rode no PC:
+  cloudflared tunnel --url http://localhost:80
+  e coloque o link https://...trycloudflare.com/louvortom/ no appUrl do MainActivity.kt.
