@@ -27,14 +27,18 @@ jobs:
       - name: Compilar APK Debug
         run: |
           if [ -f "settings.gradle.kts" ]; then
-            gradle assembleDebug
+            DIR="."
           elif [ -f "PlenitudeLouvor_v2_LocalAPK/android_apk_github/settings.gradle.kts" ]; then
-            cd PlenitudeLouvor_v2_LocalAPK/android_apk_github && gradle assembleDebug
+            DIR="PlenitudeLouvor_v2_LocalAPK/android_apk_github"
           elif [ -f "android_apk_github/settings.gradle.kts" ]; then
-            cd android_apk_github && gradle assembleDebug
+            DIR="android_apk_github"
           else
             echo "Erro: settings.gradle.kts nao encontrado" && exit 1
           fi
+
+          cd "$DIR"
+          printf "android.useAndroidX=true\norg.gradle.jvmargs=-Xmx2048m\n" > gradle.properties
+          gradle assembleDebug --info
 
       - name: Publicar APK para download
         uses: actions/upload-artifact@v4
